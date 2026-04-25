@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyFlow v4 SaaS</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!-- 🔐 LOGIN SCREEN -->
+<div id="loginBox" class="card">
+  <h2>🔐 StudyFlow Login</h2>
+
+  <input id="email" type="email" placeholder="Enter Email">
+  <input id="password" type="password" placeholder="Enter Password">
+
+  <button onclick="login()">Login</button>
+  <button onclick="signup()">Sign Up</button>
+
+  <p id="msg"></p>
+</div>
+
+<!-- 📊 DASHBOARD -->
+<div id="app" style="display:none">
+
+  <h1>📊 StudyFlow SaaS v4</h1>
+  <p id="userInfo"></p>
+
+  <!-- TIMER -->
+  <div class="card">
+    <h2 id="timer">25:00</h2>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+
+  <!-- GOAL -->
+  <div class="card">
+    <h3>🎯 Daily Goal</h3>
+    <input id="goalInput" type="number" placeholder="Set minutes goal">
+    <button onclick="setGoal()">Save Goal</button>
+
+    <p>Goal: <span id="goal">0</span> min</p>
+    <p>Progress: <span id="progress">0</span>%</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="card">
+    <h3>📈 Stats</h3>
+    <p>Study Time: <span id="study">0</span></p>
+    <p>Break Time: <span id="break">0</span></p>
+    <p>Score: <span id="score">100</span></p>
+  </div>
+
+  <!-- GRAPH -->
+  <div class="card">
+    <h3>📊 Progress Chart</h3>
+    <canvas id="chart"></canvas>
+  </div>
+
+</div>
+
+<!-- JS FILES -->
+<script type="module" src="firebase.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
